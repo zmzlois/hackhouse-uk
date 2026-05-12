@@ -6,14 +6,14 @@
       <title>Hackhouse London</title>
       <meta
          name="description"
-         content="Hackathons and private dinners in London. For the people building what ships next."
+         content="Hackathons and private dinners in London for people who ships."
       />
       <meta name="theme-color" content="#0a0a0a" />
 
       <meta property="og:title" content="Hackhouse London" />
       <meta
          property="og:description"
-         content="Hackathons and private dinners in London. For the people building what ships next."
+         content="Hackathons and private dinners in London for people who ships."
       />
       <meta property="og:type" content="website" />
       <meta property="og:image" content="/og.png" />
@@ -30,7 +30,7 @@
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
       <link
-         href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Geist+Mono:wght@300..700&display=swap"
+         href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300..700&display=swap"
          rel="stylesheet"
       />
 
@@ -41,7 +41,7 @@
                extend: {
                   fontFamily: {
                      mono: ['"Geist Mono"', "ui-monospace", "monospace"],
-                     sans: ["Inter", "system-ui", "sans-serif"],
+                     sans: ['"Geist Mono"', "ui-monospace", "monospace"],
                   },
                   colors: {
                      bg: "#0a0a0a",
@@ -54,46 +54,83 @@
       </script>
 
       <style>
-         html,
-         body {
+         /* reset wins lifted from code.storage:
+       - scrollbar-gutter reserves space so layout never shifts when content scrolls.
+       - overscroll-behavior kills the rubber-band bounce on mac safari.
+       - text-size-adjust prevents mobile safari from auto-bumping our body size. */
+         html {
             background: #0a0a0a;
             color: #ededed;
-            overflow-x: hidden;
-         }
-
-         /* inter with subtle ot features: single-storey a (cv11), refined 1/l/J (ss01).
-       optical sizing + grayscale smoothing for the same crispness as code.storage. */
-         body {
-            font-family: "Inter", system-ui, sans-serif;
-            font-feature-settings: "cv11", "ss01", "ss03";
-            font-optical-sizing: auto;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
+            scrollbar-gutter: stable;
+            overscroll-behavior: none;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
             text-rendering: optimizeLegibility;
          }
 
-         /* display: geist mono, tight tracking, tight leading.
-       this is where the typography earns its keep — caps + negative tracking
-       collapse the letters into a single block, like an instrument label. */
-         .display {
+         /* everything is mono. body, headings, labels, paragraphs — geist mono
+       throughout. this is the single biggest thing we borrow from code.storage:
+       the page reads as a terminal, not a saas marketing site. */
+         body {
             font-family: "Geist Mono", ui-monospace, monospace;
+            font-size: 14px;
+            line-height: 22px;
+            font-weight: 400;
+            font-variant-ligatures: none;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+         }
+
+         /* balance heading line breaks; let words wrap rather than overflow. */
+         h1,
+         h2,
+         h3 {
+            text-wrap: balance;
+         }
+         p,
+         h1,
+         h2,
+         h3 {
+            overflow-wrap: break-word;
+         }
+
+         /* yellow text selection — code.storage's marketing override.
+       quiet surprise when you swipe to copy. */
+         ::selection {
+            background: #f3fefe;
+            color: #0a0a0a;
+         }
+
+         /* display: large all-caps mono for the hero. tight tracking + tight
+       leading collapses the letters into a single block. */
+         .display {
             text-transform: uppercase;
             letter-spacing: -0.045em;
             font-feature-settings: "ss01", "ss02", "ss03", "ss06";
             text-rendering: geometricPrecision;
-            font-variant-ligatures: none;
          }
 
-         /* small mono labels (eyebrows, nav, ascii dividers): opposite treatment —
-       small size, wide tracking, lighter weight. lets them read as captions
-       rather than competing with the display. */
+         /* section h2: sentence case, with markdown-source "## " prefix in
+       muted color. this is the move from code.storage that makes the page
+       read like rendered markdown source. */
+         .section-h2 {
+            font-weight: 500;
+            letter-spacing: -0.02em;
+         }
+         .section-h2::before {
+            content: "## ";
+            color: #6b6b70;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+         }
+
+         /* small mono labels (eyebrows, nav, ascii dividers): wide tracking,
+       small size, light weight. captions, not headings. */
          .label {
-            font-family: "Geist Mono", ui-monospace, monospace;
             text-transform: uppercase;
             font-size: 11px;
             font-weight: 400;
             letter-spacing: 0.18em;
-            font-feature-settings: "ss01", "ss03";
          }
 
          /* vercel-style faint grid, fades at edges */
@@ -174,7 +211,7 @@
          }
       </style>
    </head>
-   <body class="font-sans antialiased min-h-screen">
+   <body class="min-h-screen">
       <div class="grid-bg" aria-hidden="true"></div>
 
       <div class="mx-auto max-w-3xl px-6 sm:px-10 pt-8 sm:pt-12">
@@ -214,10 +251,9 @@
             </h1>
 
             <p
-               class="mt-9 max-w-xl text-mute text-base sm:text-[17px] leading-[1.65]"
+               class="mt-9 max-w-xl text-mute text-[14px] sm:text-[15px] leading-[1.65]"
             >
-               Hackathons and dinners for the small number of people in London
-               actually building what ships next.
+               Hackathons and dinners for people who ships.
             </p>
 
             <div class="mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4">
@@ -255,17 +291,14 @@
             <div class="label text-mute pt-2">/ 01 — Build</div>
             <div>
                <h2
-                  class="display text-[1.625rem] sm:text-[2rem] font-medium leading-[1.05] tracking-[-0.035em] text-white mb-5"
+                  class="section-h2 text-[1.375rem] sm:text-[1.625rem] leading-[1.15] text-white mb-5"
                >
                   The hackathon
                </h2>
-               <p class="text-mute text-[17px] leading-[1.65] mb-5">
-                  A weekend. Forty builders, one room, demos on Sunday to
-                  investors who can write a cheque on Monday.
-               </p>
-               <p class="text-mute text-[17px] leading-[1.65] mb-8">
-                  No prize pool. No sponsor logos. The prize is who's in the
-                  room.
+               <p
+                  class="text-mute text-[14px] sm:text-[15px] leading-[1.65] mb-5"
+               >
+                  A weekend. One room, Demos on Sunday.
                </p>
 
                <a
@@ -303,17 +336,14 @@
             <div class="label text-mute pt-2">/ 02 — Convene</div>
             <div>
                <h2
-                  class="display text-[1.625rem] sm:text-[2rem] font-medium leading-[1.05] tracking-[-0.035em] text-white mb-5"
+                  class="section-h2 text-[1.375rem] sm:text-[1.625rem] leading-[1.15] text-white mb-5"
                >
                   Private dinners
                </h2>
-               <p class="text-mute text-[17px] leading-[1.65] mb-5">
-                  Twelve seats. One private room. Founders you already follow,
-                  builders shipping in production, and the people writing the
-                  cheques.
-               </p>
-               <p class="text-mute text-[17px] leading-[1.65] mb-8">
-                  No press. No pitches. No phones on the table.
+               <p
+                  class="text-mute text-[14px] sm:text-[15px] leading-[1.65] mb-5"
+               >
+                  6-12 seats. Open bi-monthly.
                </p>
 
                <div class="label text-mute border-t border-white/10 pt-5">
