@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+   <head>
+      <meta charset="utf-8" />
+      <title>Hackhouse London — og</title>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link
+         href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Geist+Mono:wght@300..700&display=swap"
+         rel="stylesheet"
+      />
+      <style>
+         * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+         }
+         html,
+         body {
+            width: 1200px;
+            height: 630px;
+            overflow: hidden;
+         }
+         body {
+            background: #0a0a0a;
+            color: #ededed;
+            font-family: "Inter", system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: geometricPrecision;
+            position: relative;
+         }
+         .grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+               linear-gradient(
+                  to right,
+                  rgba(255, 255, 255, 0.06) 1px,
+                  transparent 1px
+               ),
+               linear-gradient(
+                  to bottom,
+                  rgba(255, 255, 255, 0.06) 1px,
+                  transparent 1px
+               );
+            background-size: 64px 64px;
+            -webkit-mask-image: radial-gradient(
+               ellipse 80% 70% at 50% 45%,
+               #000 30%,
+               transparent 90%
+            );
+            mask-image: radial-gradient(
+               ellipse 80% 70% at 50% 45%,
+               #000 30%,
+               transparent 90%
+            );
+         }
+         .glow {
+            position: absolute;
+            inset: -20% -10% 50% -10%;
+            background: radial-gradient(
+               ellipse at 50% 50%,
+               rgba(255, 255, 255, 0.08),
+               transparent 60%
+            );
+         }
+         .display {
+            font-family: "Geist Mono", ui-monospace, monospace;
+            text-transform: uppercase;
+            letter-spacing: -0.055em;
+            font-weight: 500;
+            line-height: 0.92;
+            font-feature-settings: "ss01", "ss02", "ss03", "ss06";
+         }
+         .label {
+            font-family: "Geist Mono", ui-monospace, monospace;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            font-size: 14px;
+            color: #8e8e95;
+            font-weight: 400;
+         }
+         .wrap {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            padding: 64px 80px;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+         }
+         .top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+         }
+         .brand {
+            font-family: "Geist Mono", ui-monospace, monospace;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            font-size: 15px;
+            color: #fff;
+         }
+         .brand .slash {
+            color: #8e8e95;
+         }
+         .center {
+            align-self: center;
+            display: flex;
+            align-items: center;
+            gap: 56px;
+         }
+         .center h1 {
+            font-size: 116px;
+            color: #fff;
+         }
+         .crosshair {
+            flex-shrink: 0;
+            width: 120px;
+            height: 120px;
+            opacity: 0.85;
+         }
+         .bottom {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 24px;
+         }
+         .bottom .tag {
+            max-width: 720px;
+            font-family: "Geist Mono", ui-monospace, monospace;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            font-size: 16px;
+            color: #d4d4d4;
+            line-height: 1.5;
+         }
+         .ascii {
+            user-select: none;
+            color: #8e8e95;
+            font-family: "Geist Mono", monospace;
+            font-size: 14px;
+            letter-spacing: 0.3em;
+         }
+      </style>
+   </head>
+   <body>
+      <div class="grid"></div>
+      <div class="glow"></div>
+
+      <div class="wrap">
+         <div class="top">
+            <div class="brand">
+               Hackhouse <span class="slash">/</span> London
+            </div>
+            <div class="label">London · MMXXVI</div>
+         </div>
+
+         <div class="center">
+            <svg
+               class="crosshair"
+               viewBox="0 0 120 120"
+               fill="none"
+               stroke="#ededed"
+               stroke-width="1"
+            >
+               <circle cx="60" cy="60" r="58" stroke-dasharray="2 2" />
+               <circle cx="60" cy="60" r="34" stroke-dasharray="2 2" />
+               <circle cx="60" cy="60" r="10" fill="#ededed" stroke="none" />
+            </svg>
+            <h1 class="display">
+               Hackhouse<br />
+               London
+            </h1>
+         </div>
+
+         <div class="bottom">
+            <div class="tag">
+               Cultivating Britain's next<br />
+               generation.
+            </div>
+            <div class="ascii">~ * ~</div>
+         </div>
+      </div>
+   </body>
+</html>

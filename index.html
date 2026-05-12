@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+   <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <title>Hackhouse London</title>
+      <meta
+         name="description"
+         content="Hackathons and private dinners in London. For the people building what ships next."
+      />
+      <meta name="theme-color" content="#0a0a0a" />
+
+      <meta property="og:title" content="Hackhouse London" />
+      <meta
+         property="og:description"
+         content="Hackathons and private dinners in London. For the people building what ships next."
+      />
+      <meta property="og:type" content="website" />
+      <meta property="og:image" content="/og.png" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:image" content="/og.png" />
+
+      <link
+         rel="icon"
+         href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="%230a0a0a"/><text x="16" y="22" font-size="18" text-anchor="middle" fill="white" font-family="monospace" font-weight="600">H</text></svg>'
+      />
+
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link
+         href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Geist+Mono:wght@300..700&display=swap"
+         rel="stylesheet"
+      />
+
+      <script src="https://cdn.tailwindcss.com"></script>
+      <script>
+         tailwind.config = {
+            theme: {
+               extend: {
+                  fontFamily: {
+                     mono: ['"Geist Mono"', "ui-monospace", "monospace"],
+                     sans: ["Inter", "system-ui", "sans-serif"],
+                  },
+                  colors: {
+                     bg: "#0a0a0a",
+                     ink: "#ededed",
+                     mute: "#8e8e95",
+                  },
+               },
+            },
+         };
+      </script>
+
+      <style>
+         html,
+         body {
+            background: #0a0a0a;
+            color: #ededed;
+            overflow-x: hidden;
+         }
+
+         /* inter with subtle ot features: single-storey a (cv11), refined 1/l/J (ss01).
+       optical sizing + grayscale smoothing for the same crispness as code.storage. */
+         body {
+            font-family: "Inter", system-ui, sans-serif;
+            font-feature-settings: "cv11", "ss01", "ss03";
+            font-optical-sizing: auto;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+         }
+
+         /* display: geist mono, tight tracking, tight leading.
+       this is where the typography earns its keep — caps + negative tracking
+       collapse the letters into a single block, like an instrument label. */
+         .display {
+            font-family: "Geist Mono", ui-monospace, monospace;
+            text-transform: uppercase;
+            letter-spacing: -0.045em;
+            font-feature-settings: "ss01", "ss02", "ss03", "ss06";
+            text-rendering: geometricPrecision;
+            font-variant-ligatures: none;
+         }
+
+         /* small mono labels (eyebrows, nav, ascii dividers): opposite treatment —
+       small size, wide tracking, lighter weight. lets them read as captions
+       rather than competing with the display. */
+         .label {
+            font-family: "Geist Mono", ui-monospace, monospace;
+            text-transform: uppercase;
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 0.18em;
+            font-feature-settings: "ss01", "ss03";
+         }
+
+         /* vercel-style faint grid, fades at edges */
+         .grid-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-image:
+               linear-gradient(
+                  to right,
+                  rgba(255, 255, 255, 0.055) 1px,
+                  transparent 1px
+               ),
+               linear-gradient(
+                  to bottom,
+                  rgba(255, 255, 255, 0.055) 1px,
+                  transparent 1px
+               );
+            background-size: 56px 56px;
+            -webkit-mask-image: radial-gradient(
+               ellipse 90% 65% at 50% 35%,
+               #000 25%,
+               transparent 85%
+            );
+            mask-image: radial-gradient(
+               ellipse 90% 65% at 50% 35%,
+               #000 25%,
+               transparent 85%
+            );
+         }
+
+         /* small soft glow behind the hero, subtle */
+         .hero-glow {
+            position: absolute;
+            inset: -10% -20% auto -20%;
+            height: 380px;
+            background: radial-gradient(
+               ellipse at 50% 0%,
+               rgba(255, 255, 255, 0.06),
+               transparent 60%
+            );
+            pointer-events: none;
+            z-index: -1;
+         }
+
+         /* underline links: visible by default, vanish on hover */
+         .ulink {
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 4px;
+            text-decoration-color: rgba(237, 237, 237, 0.4);
+            transition:
+               text-decoration-color 0.15s ease-out,
+               color 0.15s ease-out;
+         }
+         .ulink:hover {
+            text-decoration-color: transparent;
+            color: #fff;
+         }
+
+         /* mechanical card hover (code.storage-style): border brightens, arrow nudges */
+         .cta-mech {
+            transition:
+               background-color 0.15s ease-out,
+               color 0.15s ease-out,
+               border-color 0.15s ease-out;
+         }
+         .cta-mech .arrow {
+            transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+         }
+         .cta-mech:hover .arrow {
+            transform: translateX(4px);
+         }
+
+         .ascii {
+            user-select: none;
+         }
+      </style>
+   </head>
+   <body class="font-sans antialiased min-h-screen">
+      <div class="grid-bg" aria-hidden="true"></div>
+
+      <div class="mx-auto max-w-3xl px-6 sm:px-10 pt-8 sm:pt-12">
+         <!-- nav -->
+         <header class="flex items-center justify-between mb-24 sm:mb-36">
+            <a href="/" class="label text-white !tracking-[0.14em]">
+               <span class="text-white">Hackhouse</span
+               ><span class="text-mute"> / London</span>
+            </a>
+            <nav class="label text-mute flex gap-5 sm:gap-7">
+               <a href="#hackathon" class="hover:text-white transition-colors"
+                  >Hackathon</a
+               >
+               <a href="#dinners" class="hover:text-white transition-colors"
+                  >Dinners</a
+               >
+               <a
+                  href="mailto:contact@hackhouse.uk"
+                  class="hover:text-white transition-colors"
+                  >Contact</a
+               >
+            </nav>
+         </header>
+
+         <!-- hero -->
+         <section class="relative mb-24 sm:mb-32">
+            <div class="hero-glow" aria-hidden="true"></div>
+
+            <div class="label text-mute mb-7">London · MMXXVI</div>
+
+            <h1
+               class="display text-[2.125rem] sm:text-[4.5rem] lg:text-[5.25rem] font-medium leading-[0.94] text-white"
+            >
+               cultivating<br />
+               britain's<br />
+               tomorrow.
+            </h1>
+
+            <p
+               class="mt-9 max-w-xl text-mute text-base sm:text-[17px] leading-[1.65]"
+            >
+               Hackathons and dinners for the small number of people in London
+               actually building what ships next.
+            </p>
+
+            <div class="mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4">
+               <a
+                  href="https://luma.com/035ubxn3"
+                  target="_blank"
+                  rel="noopener"
+                  class="cta-mech inline-flex items-center justify-between gap-8 border border-white/15 px-5 py-3.5 label text-white hover:bg-white hover:text-bg hover:border-white"
+               >
+                  <span>Join the hackathon</span>
+                  <span class="arrow" aria-hidden="true">→</span>
+               </a>
+
+               <span
+                  class="inline-flex items-center gap-3 px-5 py-3.5 label text-mute"
+               >
+                  <span class="h-1.5 w-1.5 rounded-full bg-white/40"></span>
+                  Dinners — by invitation
+               </span>
+            </div>
+         </section>
+
+         <!-- ornament -->
+         <div
+            class="flex justify-center my-16 sm:my-24 ascii font-mono text-xs text-mute"
+         >
+            ~ * ~
+         </div>
+
+         <!-- hackathon -->
+         <section
+            id="hackathon"
+            class="mb-24 sm:mb-32 grid grid-cols-1 sm:grid-cols-[110px_1fr] gap-y-3 gap-x-8"
+         >
+            <div class="label text-mute pt-2">/ 01 — Build</div>
+            <div>
+               <h2
+                  class="display text-[1.625rem] sm:text-[2rem] font-medium leading-[1.05] tracking-[-0.035em] text-white mb-5"
+               >
+                  The hackathon
+               </h2>
+               <p class="text-mute text-[17px] leading-[1.65] mb-5">
+                  A weekend. Forty builders, one room, demos on Sunday to
+                  investors who can write a cheque on Monday.
+               </p>
+               <p class="text-mute text-[17px] leading-[1.65] mb-8">
+                  No prize pool. No sponsor logos. The prize is who's in the
+                  room.
+               </p>
+
+               <a
+                  href="https://luma.com/035ubxn3"
+                  target="_blank"
+                  rel="noopener"
+                  class="ulink label"
+               >
+                  Apply on luma →
+               </a>
+            </div>
+         </section>
+
+         <!-- ornament: dashed-circle crosshair (code.storage) -->
+         <div class="flex justify-center my-16 sm:my-24" aria-hidden="true">
+            <svg
+               width="44"
+               height="44"
+               viewBox="0 0 44 44"
+               fill="none"
+               stroke="#8e8e95"
+               stroke-width="1"
+            >
+               <circle cx="22" cy="22" r="20" stroke-dasharray="2 2" />
+               <circle cx="22" cy="22" r="11" stroke-dasharray="2 2" />
+               <circle cx="22" cy="22" r="3" fill="#ededed" stroke="none" />
+            </svg>
+         </div>
+
+         <!-- dinners -->
+         <section
+            id="dinners"
+            class="mb-24 sm:mb-32 grid grid-cols-1 sm:grid-cols-[110px_1fr] gap-y-3 gap-x-8"
+         >
+            <div class="label text-mute pt-2">/ 02 — Convene</div>
+            <div>
+               <h2
+                  class="display text-[1.625rem] sm:text-[2rem] font-medium leading-[1.05] tracking-[-0.035em] text-white mb-5"
+               >
+                  Private dinners
+               </h2>
+               <p class="text-mute text-[17px] leading-[1.65] mb-5">
+                  Twelve seats. One private room. Founders you already follow,
+                  builders shipping in production, and the people writing the
+                  cheques.
+               </p>
+               <p class="text-mute text-[17px] leading-[1.65] mb-8">
+                  No press. No pitches. No phones on the table.
+               </p>
+
+               <div class="label text-mute border-t border-white/10 pt-5">
+                  By invitation only.
+               </div>
+            </div>
+         </section>
+
+         <!-- footer ornament -->
+         <div
+            class="flex justify-center my-12 ascii font-mono text-xs text-mute"
+         >
+            –––
+         </div>
+
+         <!-- footer -->
+         <footer
+            class="label text-mute flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-12"
+         >
+            <div>© Hackhouse London</div>
+            <div class="flex gap-5">
+               <a
+                  href="mailto:contact@hackhouse.uk"
+                  class="hover:text-white transition-colors"
+                  >contact@hackhouse.uk</a
+               >
+               <a
+                  href="https://luma.com/035ubxn3"
+                  target="_blank"
+                  rel="noopener"
+                  class="hover:text-white transition-colors"
+                  >Luma</a
+               >
+            </div>
+         </footer>
+      </div>
+   </body>
+</html>
