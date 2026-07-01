@@ -216,14 +216,19 @@
 
       <div class="mx-auto max-w-3xl px-6 sm:px-10 pt-8 sm:pt-12">
          <!-- nav -->
-         <header class="flex items-center justify-between mb-24 sm:mb-36">
+         <header
+            class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 mb-24 sm:mb-36"
+         >
             <a href="/" class="label text-white !tracking-[0.14em]">
                <span class="text-white">Hackhouse</span
                ><span class="text-mute"> / London</span>
             </a>
-            <nav class="label text-mute flex gap-5 sm:gap-7">
+            <nav class="label text-mute flex flex-wrap gap-x-4 gap-y-2 sm:gap-7">
                <a href="#hackathon" class="hover:text-white transition-colors"
                   >Hackathon</a
+               >
+               <a href="#workshop" class="hover:text-white transition-colors"
+                  >Workshop</a
                >
                <a href="#dinners" class="hover:text-white transition-colors"
                   >Dinners</a
@@ -253,7 +258,7 @@
             <p
                class="mt-9 max-w-xl text-mute text-[14px] sm:text-[15px] leading-[1.65]"
             >
-               Hackathons and dinners for people who ships.
+               Supporting the best engineers and entrepreneurs across Europe.
             </p>
 
             <div class="mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4">
@@ -283,12 +288,40 @@
             ~ * ~
          </div>
 
+         <!-- inception -->
+         <section
+            id="inception"
+            class="mb-24 sm:mb-32 grid grid-cols-1 sm:grid-cols-[110px_1fr] gap-y-3 gap-x-8"
+         >
+            <div class="label text-mute pt-2">/ 01 — Since</div>
+            <div>
+               <h2
+                  class="section-h2 text-[1.375rem] sm:text-[1.625rem] leading-[1.15] text-white mb-5"
+               >
+                  Since inception
+               </h2>
+               <p class="text-mute text-[14px] sm:text-[15px] leading-[1.65]">
+                  Since inception in March 2026, we have hosted the hackathon
+                  that became the largest in London history. Founders working on
+                  robotics and semiconductors started here and went on to YC,
+                  Entrepreneur First, and EWOR.
+               </p>
+            </div>
+         </section>
+
+         <!-- ornament -->
+         <div
+            class="flex justify-center my-16 sm:my-24 ascii font-mono text-xs text-mute"
+         >
+            –––
+         </div>
+
          <!-- hackathon -->
          <section
             id="hackathon"
             class="mb-24 sm:mb-32 grid grid-cols-1 sm:grid-cols-[110px_1fr] gap-y-3 gap-x-8"
          >
-            <div class="label text-mute pt-2">/ 01 — Build</div>
+            <div class="label text-mute pt-2">/ 02 — Build</div>
             <div>
                <h2
                   class="section-h2 text-[1.375rem] sm:text-[1.625rem] leading-[1.15] text-white mb-5"
@@ -298,7 +331,8 @@
                <p
                   class="text-mute text-[14px] sm:text-[15px] leading-[1.65] mb-5"
                >
-                  A weekend. One room, Demos on Sunday.
+                  A weekend. One room. Demos on Sunday. Sponsored by Cognition,
+                  with $10,000 for the winner.
                </p>
 
                <a
@@ -308,6 +342,44 @@
                   class="ulink label"
                >
                   Apply on luma →
+               </a>
+            </div>
+         </section>
+
+         <!-- ornament -->
+         <div
+            class="flex justify-center my-16 sm:my-24 ascii font-mono text-xs text-mute"
+         >
+            –––
+         </div>
+
+         <!-- workshop -->
+         <section
+            id="workshop"
+            class="mb-24 sm:mb-32 grid grid-cols-1 sm:grid-cols-[110px_1fr] gap-y-3 gap-x-8"
+         >
+            <div class="label text-mute pt-2">/ 03 — Learn</div>
+            <div>
+               <h2
+                  class="section-h2 text-[1.375rem] sm:text-[1.625rem] leading-[1.15] text-white mb-5"
+               >
+                  Workshop
+               </h2>
+               <p
+                  class="text-mute text-[14px] sm:text-[15px] leading-[1.65] mb-5"
+               >
+                  Workshops with people building inside some of the biggest AI
+                  companies in London, including Anthropic, OpenAI, Callosum,
+                  and more.
+               </p>
+
+               <a
+                  href="https://luma.com/hackhouse-london?period=past"
+                  target="_blank"
+                  rel="noopener"
+                  class="ulink label"
+               >
+                  Follow us on luma →
                </a>
             </div>
          </section>
@@ -333,7 +405,7 @@
             id="dinners"
             class="mb-24 sm:mb-32 grid grid-cols-1 sm:grid-cols-[110px_1fr] gap-y-3 gap-x-8"
          >
-            <div class="label text-mute pt-2">/ 02 — Convene</div>
+            <div class="label text-mute pt-2">/ 04 — Convene</div>
             <div>
                <h2
                   class="section-h2 text-[1.375rem] sm:text-[1.625rem] leading-[1.15] text-white mb-5"
